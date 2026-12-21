@@ -1,0 +1,49 @@
+materialcraft-cli: headless MaterialCraft
+
+USAGE:
+  materialcraft-cli --version
+  materialcraft-cli info <project | material.mcmat | sample>
+      JSON graph inspection, or the published interface of a .mcmat.
+  materialcraft-cli publish <project.sbs | project.mcraft> <out.mcmat> --graph <SBS-path | index>
+      Publish the selected material graph with its reachable source dependencies.
+  materialcraft-cli commands [--filter <text>]
+      List the engine commands (id, label, params).
+  materialcraft-cli nodes [--filter <text>] [--category <text>]
+      List the node library (ids, ports, parameters).
+  materialcraft-cli run <input> <command-id> [params-json] [-o <out.sbs>]
+      Run one command and print its JSON result; -o saves the package.
+  materialcraft-cli batch <script.json>
+      Run [{"id", "params"}, ...] or {"open": <input>, "steps": [...], "save": <out.sbs>}.
+  materialcraft-cli new <template> <out.sbs> [--size <px>] [--name <name>]
+      A new package with one graph from a template (empty, pbr, atomics).
+  materialcraft-cli cook <input> [--graph <graph>] [--set <id>=<value>]... [--input <id>=<image>]... [--preset <name>] [--size <px|WxH>] [--full]
+      Print the published outputs, sizes and means for a material, or an authoring graph inspection.
+  materialcraft-cli export <input> <dir> [--graph <SBS path or index>] [--set <input>=<value>]... [--format <ext>]
+                   [--depth 8|16|32] [--size <px|WxH>] [--pattern <p>] [--profile maps|materialx]
+                   [--preset <name>] [--input <id>=<image>]...
+      Write output images, or material.mtlx and its baked textures with --profile materialx.
+      --normal-format opengl|directx requires --profile maps|materialx and declares the input convention.
+      --graph-path <SBS path> selects a literal path, including numeric names, instead of --graph.
+      Named profiles choose their own format and filenames; omit --format and --pattern.
+      --displacement-scale <units> scales signed MaterialX displacement (default 1).
+  materialcraft-cli render <input> <out.png> [--size <W>x<H>] [--view 3d|2d] [--scene <id>] [--node <id>]
+                   [--yaw <deg>] [--pitch <deg>] [--graph <index>] [--set <input>=<value>]... [--full]
+                   [--tiling <n>] [--hq [--displacement <radii>]]
+      Render the material on a 3D scene (rounded_cube, cube, sphere, cylinder, plane, torus,
+      material_ball), or one node's output (--view 2d), to PNG. No GPU needed. The height output
+      raises the surface; --hq is a beauty render with a finer mesh, ambient occlusion and a key light.
+  materialcraft-cli mcp [--headless] [--when-closed launch|headless|error] [--read-root <dir>] [--write-root <dir>]
+      MCP server on stdio. While agents may use MaterialCraft (Edit > Preferences > AI Agents > Let AI agents use this window;
+      with the suite's AI-MCP flag, ArtCraft Launcher > Settings > AI agents instead),
+      each tool call goes to the open window, found by itself: no port or token to configure. Its files are opened and saved only in the agent folders of Edit > Preferences
+      > AI Agents (Documents/ArtCraft/Agents/MaterialCraft by default; the roots do not change them,
+      they replace them only in a session without a window). While MaterialCraft is closed, that page's choice (or --when-closed) decides: open it, work
+      without a window, or report an error. Otherwise, and with --headless, a session without a window,
+      with file access only below the roots. --automation-read-root / --automation-write-root are the
+      same as --read-root / --write-root (mcp and serve). `--bridge <port> [--token <token>]` (drive
+      `materialcraft --control <port>`) is deprecated and goes away in the next release.
+  materialcraft-cli serve [--port <port>] [--read-root <dir>] [--write-root <dir>]
+      JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token.
+
+<input> is an .sbs, .mcraft, .mcmat or `sample` (the built-in atomic sample). Packages save as native SBS. --set gives a graph input a value
+(JSON, e.g. `--set roughness=0.4 --set tint="#aa7744"`) before cooking. See docs/control-protocol.md.

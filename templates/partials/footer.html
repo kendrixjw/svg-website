@@ -1,4 +1,4 @@
-  <footer class="footer">
+<footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -6,37 +6,50 @@
             <img src="/assets/logos/svg-logo-mark.png" width="40" height="40" alt="" />
             <strong>Sovereign Valor Group</strong>
           </div>
-          <p class="footer-tagline">{{site.tagline}}</p>
-          <p>{{site.blurb}}</p>
+          <p class="footer-tagline">Honor in planning. Valor in execution.</p>
+          <p>Veteran-led strategy, technology, and venture development.</p>
         </div>
         <div>
           <h2>Company</h2>
           <ul>
-{{#each site.nav}}            <li><a href="{{href}}">{{label}}</a></li>
-{{/each}}          </ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/work.html">Work</a></li>
+            <li><a href="/ventures/">Ventures</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
         </div>
         <div>
           <h2>Services</h2>
           <ul>
-{{#each site.services}}            <li><a href="/services.html#{{id}}">{{name}}</a></li>
-{{/each}}          </ul>
+            <li><a href="/services.html#web-design">Website Design &amp; Development</a></li>
+            <li><a href="/services.html#integration">App &amp; Systems Integration</a></li>
+            <li><a href="/services.html#consulting">Consulting &amp; Advisory</a></li>
+          </ul>
         </div>
         <div>
           <h2>Ventures</h2>
           <ul>
-{{#each ventures}}            <li><a href="/ventures/{{id}}.html">{{name}}</a></li>
-{{/each}}          </ul>
+            <li><a href="/ventures/devotion-after-victory.html">Devotion After Victory</a></li>
+            <li><a href="/ventures/lottery-pattern-engine.html">Lottery Pattern Engine</a></li>
+            <li><a href="/ventures/vocasa.html">Vocasa</a></li>
+            <li><a href="/ventures/accountability-workout-app.html">Accountability Workout App</a></li>
+            <li><a href="/ventures/lumira.html">Lumira</a></li>
+            <li><a href="/ventures/family-reunion.html">Family Reunion</a></li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; {{year}} {{site.legalName}}. All rights reserved.</p>
+        <p>&copy; {{year}} Sovereign Valor Group LLC. All rights reserved.</p>
         <div class="footer-legal">
-{{#each site.legal}}          <a href="{{href}}">{{label}}</a>
-{{/each}}          <a href="mailto:{{site.email}}">{{site.email}}</a>
-          <a href="{{site.phoneHref}}" data-event="phone_click" data-cta-location="footer">{{site.phone}}</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/accessibility.html">Accessibility</a>
+          <a href="mailto:support@sovereignvalorgroup.com">support@sovereignvalorgroup.com</a>
+          <a href="tel:+16824992042" data-event="phone_click" data-cta-location="footer">(682) 499-2042</a>
         </div>
       </div>
     </div>
   </footer>
-
-  <script src="/site.js" defer></script>
+<script src="/site.js" defer></script>

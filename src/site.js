@@ -4,6 +4,30 @@
 (function () {
   "use strict";
 
+  var capabilityDescription = document.getElementById('capability-description');
+  document.querySelectorAll('.capability-node').forEach(function (node) {
+    function describe() { if (capabilityDescription) capabilityDescription.textContent = node.dataset.description; }
+    node.addEventListener('mouseenter', describe);
+    node.addEventListener('focus', describe);
+  });
+  var statusFilter = document.getElementById('venture-status');
+  var categoryFilter = document.getElementById('venture-category');
+  if (statusFilter && categoryFilter) {
+    document.querySelector('.venture-filters').hidden = false;
+    var ventureRows = Array.from(document.querySelectorAll('.venture[data-status]'));
+    function filterVentures() {
+      var count = 0;
+      ventureRows.forEach(function (row) {
+        row.hidden = !!((statusFilter.value && row.dataset.status !== statusFilter.value) || (categoryFilter.value && row.dataset.category !== categoryFilter.value));
+        if (!row.hidden) count++;
+      });
+      document.getElementById('venture-count').textContent = count ? count + (count === 1 ? ' venture' : ' ventures') : 'No ventures match these filters. Try another selection or reset filters.';
+    }
+    statusFilter.addEventListener('change', filterVentures);
+    categoryFilter.addEventListener('change', filterVentures);
+    document.getElementById('venture-reset').addEventListener('click', function () { statusFilter.value = ''; categoryFilter.value = ''; filterVentures(); });
+  }
+
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
@@ -41,6 +65,13 @@
     });
 
     // Keep focus inside the open menu on mobile
+    toggle.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || toggle.getAttribute("aria-expanded") !== "true") return;
+      var focusable = links.querySelectorAll("a[href]");
+      if (!focusable.length) return;
+      e.preventDefault();
+      focusable[e.shiftKey ? focusable.length - 1 : 0].focus();
+    });
     links.addEventListener("keydown", function (e) {
       if (e.key !== "Tab" || toggle.getAttribute("aria-expanded") !== "true") return;
       var focusable = links.querySelectorAll("a[href]");
