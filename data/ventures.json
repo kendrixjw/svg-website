@@ -1,5 +1,41 @@
 [
   {
+    "id": "businessos",
+    "name": "BusinessOS",
+    "code": "BOS",
+    "category": "AI-Powered Business Management Platform",
+    "status": "In Development",
+    "url": null,
+    "ogImage": "/assets/og-image.png",
+    "ogAlt": "BusinessOS — a Sovereign Valor Group venture in development.",
+    "tagline": "One intelligent platform. Your entire business.",
+    "metaDescription": "BusinessOS is an AI-powered business management platform in development by Sovereign Valor Group. Explore its planned capabilities and product direction.",
+    "ogDescription": "One intelligent platform. Your entire business. In development by Sovereign Valor Group.",
+    "atAGlance": [
+      "In development — not a launched product",
+      "Designed for entrepreneurs and growing organizations",
+      "Unified business operations",
+      "Planned AI-assisted workflows"
+    ],
+    "sectionEyebrow": "The product vision",
+    "sectionHeading": "A connected foundation for your business.",
+    "cards": [
+      {
+        "title": "The Vision",
+        "body": "BusinessOS is being developed to help entrepreneurs, small businesses, and growing organizations manage operations, automate workflows, centralize business intelligence, and make informed decisions."
+      },
+      {
+        "title": "Planned Capabilities",
+        "body": "AI assistants, customer relationships, project management, workflow automation, and business analytics. These are planned capabilities, not a promise of current availability."
+      },
+      {
+        "title": "Planned Intelligence Tools",
+        "body": "Financial and marketing intelligence, funding and grants, government contracting, and contract and legal document assistance are part of the product vision."
+      }
+    ],
+    "closing": "BusinessOS is in development. Contact SVG to learn about the product direction. Public product access will be linked after verification."
+  },
+  {
     "id": "devotion-after-victory",
     "name": "Devotion After Victory",
     "code": "DAV",

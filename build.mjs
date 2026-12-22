@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "./lib/render.mjs";
 import { iconSvg } from "./lib/icons.mjs";
+import { inlineAnimation } from "./lib/animations.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -53,6 +54,11 @@ const ventures = rawVentures.map((v) => {
 
 const services = site.services.map((s) => ({ ...s, iconSvg: iconSvg(s.icon) }));
 
+// Reusable creative-pipeline asset: see assets/animations/circuit-pathway.svg
+// (editable source: creative-sources/effectcraft/circuit-pathway-accent.aep)
+const circuitPathway = await inlineAnimation(path.join(root, "assets/animations/circuit-pathway.svg"));
+const logoEntranceRing = await inlineAnimation(path.join(root, "assets/animations/logo-entrance-ring.svg"));
+
 // Portfolio entries for /work.html. Same status-pill classes and https rule as
 // the ventures, so a typo in the data fails the build rather than the page.
 const work = site.work.map((w) => {
@@ -64,7 +70,7 @@ const work = site.work.map((w) => {
 
 /* ---------- Structured data ---------- */
 
-function orgJsonLd() {
+function orgJsonLd(includeVentures = false) {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -91,7 +97,7 @@ function orgJsonLd() {
             itemOffered: { "@type": "Service", name: s.name, description: s.body },
           })),
         },
-        owns: ventures.map((v) => ({ "@id": `${site.origin}/ventures/${v.id}.html#product` })),
+        owns: (includeVentures ? ventures : []).map((v) => ({ "@id": `${site.origin}/ventures/${v.id}.html#product` })),
       },
       {
         "@type": "WebSite",
@@ -101,7 +107,7 @@ function orgJsonLd() {
         publisher: { "@id": `${site.origin}/#organization` },
         inLanguage: "en-US",
       },
-      ...ventures.map((v) => ({
+      ...(includeVentures ? ventures : []).map((v) => ({
         "@type": "SoftwareApplication",
         "@id": `${site.origin}/ventures/${v.id}.html#product`,
         name: v.productName ? `${v.name}: ${v.productName}` : v.name,
@@ -164,9 +170,9 @@ page({
   canonicalPath: "/work.html",
   title: "Our Work | Sovereign Valor Group",
   description:
-    "Seven products designed, built and deployed by Sovereign Valor Group — the Sovereign Valor Group site itself, Family Reunion: Spades & Bones, the Lottery Pattern Engine, Devotion After Victory, the Accountability Workout App, Vocasa, and Lumira.",
+    "Engineering, program leadership, systems integration, and delivery experience behind Sovereign Valor Group’s professional services.",
   ogTitle: "Our Work | Sovereign Valor Group",
-  ogDescription: "Seven products. Built, shipped, and running. Proof of delivery, not case studies written after the fact.",
+  ogDescription: "Engineering experience, program leadership, and disciplined professional delivery.",
   ogImage: "/assets/og-image.png",
   ogAlt: "Sovereign Valor Group — Honor in planning. Valor in execution.",
 });
@@ -174,10 +180,11 @@ page({
 page({
   file: "ventures/index.html",
   template: "ventures-index.html",
+  jsonld: orgJsonLd(true),
   canonicalPath: "/ventures/",
   title: "Ventures | Sovereign Valor Group",
   description:
-    "The Sovereign Valor Group venture roster — products conceived, designed, and built under the SVG standard, including Devotion After Victory, Lottery Pattern Engine, Vocasa, the Accountability Workout App, Lumira, and Family Reunion.",
+    "The Sovereign Valor Group venture roster — products conceived, designed, and built under the SVG standard, including BusinessOS, Devotion After Victory, Lottery Pattern Engine, Vocasa, the Accountability Workout App, Lumira, and Family Reunion.",
   ogTitle: "Ventures | Sovereign Valor Group",
   ogDescription: "Products built under the SVG standard — the Sovereign Valor Group venture roster.",
   ogImage: "/assets/og-image.png",
@@ -239,6 +246,7 @@ for (const v of ventures) {
     ogDescription: v.ogDescription,
     ogImage: v.ogImage,
     ogAlt: v.ogAlt,
+    jsonld: JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication",name:v.name,description:v.metaDescription,applicationCategory:v.category,creativeWorkStatus:v.status,url:site.origin+v.href,creator:{"@type":"Organization",name:site.legalName}}),
     data: { venture: v },
   });
 }
@@ -269,6 +277,8 @@ async function buildPage(p) {
     ...site,
     services,
     work,
+    circuitPathway,
+    logoEntranceRing,
     nav: site.nav.map((n) => ({ ...n, current: n.href === p.canonicalPath })),
   };
 

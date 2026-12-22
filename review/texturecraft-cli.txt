@@ -1,0 +1,36 @@
+Headless TextureCraft
+
+Usage: texturecraft-cli [OPTIONS] <COMMAND>
+
+Commands:
+  info      Texture sets, layers, triangles, materials and the UV report, as JSON
+  commands  List the engine commands (id, label, params)
+  run       Run one command and print its JSON result; -o saves the project
+  batch     Run a script of commands
+  bake      Bake mesh maps for every texture set
+  export    Export textures (default preset: Document channels + Normal + AO (No Alpha))
+  render    Render the viewport to PNG (needs a GPU or software adapter)
+  new       A new project from a mesh or a built-in mesh
+  mcp       MCP server on stdio: the open window, or a session without one
+  serve     JSON lines ({"id","method","params"}) on stdio, or on 127.0.0.1:<port> with a token
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+      --no-prefs                     Ignore the desktop app's saved settings and start from the defaults
+      --data-folder <DIR>            Folder of brushes, project templates and export templates (Settings > Files > Data folder)
+      --threads <N>                  Worker threads (0: one per logical CPU)
+      --reserved-cores <N>           Cores saving, export, import and bakes leave free
+      --ram-percent <PERCENT>        Share of free RAM saving, export and import may use, in percent
+      --open-limit-gib <GIB>         Largest decompressed project accepted on open, in GiB
+      --cache-budget-mib <MIB|auto>  A cap on the rebuildable caches in MiB, or `auto` to keep them while memory is free
+      --undo-steps <N>               Undo steps kept (0: every step)
+      --gpu-raytracing <BOOL>        Cast bake rays on the GPU when one is available [possible values: true, false]
+  -h, --help                         Print help
+  -V, --version                      Print version
+
+Exit status:
+  0  success
+  1  a command failed
+  2  usage error
+
+A process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.

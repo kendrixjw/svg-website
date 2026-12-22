@@ -182,7 +182,7 @@ for (const [, r] of pages) {
   if (r.status !== 200) continue;
   for (const m of r.text.matchAll(/href="([^"]+)"/g)) {
     const h = m[1];
-    if (h.startsWith("#") || h.startsWith("mailto:")) continue;
+    if (h.startsWith("#") || /^(mailto|tel):/.test(h)) continue;
     if (/^https?:\/\//.test(h)) { if (h.startsWith("https://sovereignvalorgroup.com")) links.add(toOrigin(h)); continue; }
     links.add(ORIGIN + (h.startsWith("/") ? h : "/" + h));
   }
@@ -197,7 +197,7 @@ P(`${links.size} internal links checked, ${broken} broken`);
 /* ---------------- structured data + registry agreement ---------------- */
 
 const ventures = JSON.parse(await readFile(path.join(root, "data", "ventures.json"), "utf8"));
-const home = pages.get(`${ORIGIN}/`);
+const home = pages.get(`${ORIGIN}/ventures/`);
 if (home?.status === 200) {
   const ld = attr(home.text, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   try {
@@ -222,12 +222,26 @@ if (home?.status === 200) {
 
 /* ---------------- venture URLs reachable ---------------- */
 
+for (const [url, response] of pages) {
+  if (new URL(url).pathname.startsWith('/ventures/')) continue;
+  if (new URL(url).pathname === '/terms.html') {
+    W('Existing product-specific legal terms retained pending owner approval; venture separation exception.');
+    continue;
+  }
+  for (const venture of ventures) {
+    if (response.text.includes(venture.name)) F(`Individual venture ${venture.name} appears outside Ventures: ${url}`);
+  }
+}
+if (ventures.length !== 7 || ventures[0].id !== 'businessos' || ventures[0].status !== 'In Development') F('Expected seven ventures with BusinessOS first and In Development');
+
 for (const v of ventures) {
   if (!v.url) continue;
   if (!v.url.startsWith("https://")) F(`${v.name}: venture URL is not https`);
+  if (process.argv.includes('--local-only')) continue;
   const r = await get(v.url);
   r.status === 200 ? P(`venture reachable — ${v.urlLabel}`) : F(`venture ${v.name} -> ${r.status} (${v.url})`);
 }
+if (process.argv.includes('--local-only')) W('External venture availability was not tested (local-only mode).');
 
 /* ---------------- 404 ---------------- */
 

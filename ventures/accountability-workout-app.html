@@ -34,6 +34,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <!-- Entrance animations are opt-in: without scripting, .reveal content stays
+       visible rather than being hidden behind an effect that can never fire. -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Accountability Workout App","description":"A fitness accountability platform that connects trainers and clients worldwide through video coaching, daily check-ins, and AI-assisted workout and meal planning. A Sovereign Valor Group venture.","applicationCategory":"Fitness Platform","creativeWorkStatus":"Beta","url":"https://sovereignvalorgroup.com/ventures/accountability-workout-app.html","creator":{"@type":"Organization","name":"Sovereign Valor Group LLC"}}</script>
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGDL0Z8612"></script>
@@ -49,10 +53,46 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
   <header class="site-header">
     <nav class="nav container" aria-label="Primary">
       <a class="brand" href="/">
-        <img src="/assets/logos/svg-logo-mark.png" width="50" height="50" alt="" />
+        <span class="brand-mark">
+          <img src="/assets/logos/svg-logo-mark.png" width="50" height="50" alt="" />
+          <svg
+  class="logo-entrance-ring"
+  viewBox="0 0 60 60"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <style>
+    .logo-entrance-ring circle {
+      fill: none;
+      stroke: #c89b3c;
+      stroke-width: 2;
+      stroke-linecap: round;
+      transform-origin: 30px 30px;
+      transform: rotate(-90deg);
+      stroke-dasharray: 169.65;
+      stroke-dashoffset: 169.65;
+      animation: logo-ring-draw 1.2s cubic-bezier(.25, .46, .45, .94) forwards;
+    }
+    @keyframes logo-ring-draw {
+      to { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-entrance-ring circle {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+  <circle cx="30" cy="30" r="27" />
+</svg>
+        </span>
         <span>Sovereign Valor Group</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
@@ -162,17 +202,7 @@
             <li><a href="/services.html#consulting">Consulting &amp; Advisory</a></li>
           </ul>
         </div>
-        <div>
-          <h2>Ventures</h2>
-          <ul>
-            <li><a href="/ventures/devotion-after-victory.html">Devotion After Victory</a></li>
-            <li><a href="/ventures/lottery-pattern-engine.html">Lottery Pattern Engine</a></li>
-            <li><a href="/ventures/vocasa.html">Vocasa</a></li>
-            <li><a href="/ventures/accountability-workout-app.html">Accountability Workout App</a></li>
-            <li><a href="/ventures/lumira.html">Lumira</a></li>
-            <li><a href="/ventures/family-reunion.html">Family Reunion</a></li>
-          </ul>
-        </div>
+
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Sovereign Valor Group LLC. All rights reserved.</p>

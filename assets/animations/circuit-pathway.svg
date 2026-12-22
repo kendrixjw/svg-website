@@ -1,0 +1,46 @@
+<svg
+  class="circuit-pathway"
+  viewBox="0 0 1200 160"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <style>
+    .circuit-pathway .circuit-pathway__base {
+      fill: none;
+      stroke: #c89b3c;
+      stroke-opacity: 0.35;
+      stroke-width: 3;
+    }
+    .circuit-pathway .circuit-pathway__pulse {
+      fill: none;
+      stroke: #e8c26a;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 220 2400;
+      stroke-dashoffset: 0;
+      animation: circuit-pathway-flow 6s linear infinite;
+    }
+    @keyframes circuit-pathway-flow {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -2620; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pathway .circuit-pathway__pulse {
+        animation: none;
+        stroke-dasharray: none;
+        stroke-opacity: 0.8;
+      }
+    }
+  </style>
+  <path
+    class="circuit-pathway__base"
+    d="M0,80 L200,80 L200,40 L400,40 L400,120 L600,120 L600,80 L800,80 L800,40 L1000,40 L1000,80 L1200,80"
+  />
+  <path
+    class="circuit-pathway__pulse"
+    d="M0,80 L200,80 L200,40 L400,40 L400,120 L600,120 L600,80 L800,80 L800,40 L1000,40 L1000,80 L1200,80"
+  />
+</svg>

@@ -9,7 +9,7 @@
     <section class="ventures" aria-labelledby="roster-heading">
       <div class="container">
         <h2 id="roster-heading" class="visually-hidden">The venture portfolio</h2>
-        <div class="roster">
+        <div class="venture-filters" hidden><label for="venture-status">Development status<select id="venture-status"><option value="">All statuses</option><option>In Development</option><option>Beta</option><option>Live</option></select></label><label for="venture-category">Category<select id="venture-category"><option value="">All categories</option><option>AI-Powered Business Management Platform</option><option>Community Platform</option><option>AI Data Analytics</option><option>Voice-Powered Design Tool</option><option>Fitness Platform</option><option>Multisensory Learning VR</option><option>Social Multiplayer Gaming</option></select></label><button class="button secondary" id="venture-reset" type="button">Reset filters</button></div><p id="venture-count" role="status" aria-live="polite">7 ventures</p><div class="roster">
 {{#each ventures}}{{> venture-row}}{{/each}}        </div>
       </div>
     </section>

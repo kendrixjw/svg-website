@@ -1,77 +1,47 @@
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Veteran-Owned &middot; 20 Years of Delivery &middot; Shipped Products</p>
-          <h1>Websites, systems, and the judgment to <em>run the work.</em></h1>
-          <p class="hero-text">Sovereign Valor Group designs and builds websites, integrates the apps and systems behind them, and provides the project-management and engineering consulting to deliver it &mdash; backed by twenty years of delivery and a portfolio of software we built and shipped ourselves.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="/services.html" data-event="pricing_view" data-cta-location="hero">Services &amp; Pricing</a>
-            <a class="button secondary" href="/work.html" data-event="venture_view" data-cta-location="hero">See Our Work</a>
-          </div>
-        </div>
-        <aside class="hero-card">
-          <h2>What We Do</h2>
-          <ul>
-{{#each site.services}}            <li>{{name}}</li>
-{{/each}}          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section container band--light">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Why Sovereign Valor Group</p>
-        <h2>Built on the standards we were trained to keep.</h2>
-      </div>
-      <div class="credibility reveal">
-{{#each site.credibility}}        <div>
-          <strong>{{title}}</strong>
-          <span>{{body}}</span>
-        </div>
-{{/each}}      </div>
-    </section>
-
-    <section id="services" class="section container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">What We Do</p>
-        <h2>Three things, done properly.</h2>
-        <p>The site people land on, the systems behind it, and the judgment to run the work. {{site.pricingSummary}}</p>
-      </div>
-      <div class="service-grid">
-{{#each site.services}}        <article class="card service-card reveal">
-          <div class="service-icon" aria-hidden="true">{{{iconSvg}}}</div>
-          <h3>{{name}}</h3>
-          <p>{{body}}</p>
-          <a class="button ghost" href="/services.html#{{id}}" data-event="service_click" data-service-name="{{name}}" data-cta-location="home_services">Explore {{name}} &rarr;</a>
-        </article>
-{{/each}}      </div>
-    </section>
-
-    <section id="ventures" class="ventures">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">The Venture Roster</p>
-          <h2>Products built under the SVG standard.</h2>
-          <p>We don't just advise on execution — we practice it. Each venture below was conceived, designed, and built by Sovereign Valor Group.</p>
-        </div>
-
-        <div class="roster">
-{{#each ventures}}{{> venture-row}}{{/each}}        </div>
-        <div class="hero-actions" style="justify-content:center">
-          <a class="button primary" href="/ventures/" data-event="venture_view" data-cta-location="home_roster">Explore Our Ventures &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="mission-band">
-      <div class="container mission-grid">
-        <blockquote class="reveal">{{site.tagline}}</blockquote>
-        <div class="reveal">
-          <p>Sovereign Valor Group exists for clients who need more than ideas. They need trusted leadership, clean systems, and consistent follow-through — and a partner who has built products of its own and understands what execution actually takes.</p>
-          <div class="mission-actions">
-            <a class="button primary" href="/contact.html" data-event="consultation_click" data-cta-location="home_mission">Schedule a Consultation</a>
-            <a class="button secondary" href="/about.html">About Sovereign Valor Group</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="hero compact-hero">
+ <div class="hero-backdrop" aria-hidden="true">
+  <span class="hero-grid-lines"></span>
+  <span class="hero-glow"></span>
+  <span class="hero-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+ </div>
+ <div class="container hero-grid">
+  <div class="hero-copy"><p class="eyebrow">Veteran-owned · Engineering &amp; technology consulting</p>
+   <h1><span>Strategy.</span> <span>Technology.</span> <em>Execution.</em></h1>
+   <p class="hero-text">Sovereign Valor Group delivers engineering expertise, intelligent systems, workflow automation, and disciplined project execution to help organizations achieve measurable results.</p>
+   <div class="hero-actions"><a class="button primary" href="/contact.html" data-event="consultation_click" data-cta-location="hero">Schedule a Consultation</a><a class="button secondary" href="/services.html">Explore Our Services</a></div>
+   <p class="hero-signature">Honor in planning. Valor in execution.</p>
+  </div>
+  <aside class="capability-map" aria-label="Explore our capabilities">
+   <div class="map-diagram" aria-hidden="true"><svg viewBox="0 0 480 400"><g fill="none" stroke="#C89B3C"><circle cx="240" cy="200" r="130" opacity=".25"/><circle cx="240" cy="200" r="88" opacity=".3"/><path class="data-path" d="M240 200L70 60M240 200L410 60M240 200L50 200M240 200L430 200M240 200L70 340M240 200L410 340"/></g></svg><img src="/assets/logos/svg-logo-mark.png" width="112" height="112" alt=""/></div>
+   <div class="capability-nodes"><a class="capability-node node-0" href="/services.html#consulting" data-description="Define priorities, risks, and a practical path to delivery." aria-describedby="capability-description">Strategic Planning</a><a class="capability-node node-1" href="/services.html#consulting" data-description="Translate technical requirements into dependable systems." aria-describedby="capability-description">Engineering</a><a class="capability-node node-2" href="/services.html#consulting" data-description="Coordinate scope, schedules, resources, and accountable delivery." aria-describedby="capability-description">Project Management</a><a class="capability-node node-3" href="/services.html#integration" data-description="Connect applications with reliable information flows." aria-describedby="capability-description">Systems Integration</a><a class="capability-node node-4" href="/services.html#integration" data-description="Reduce repetitive work with purposeful automation." aria-describedby="capability-description">Workflow Automation</a><a class="capability-node node-5" href="/services.html#web-design" data-description="Move from a clear concept to a tested digital experience." aria-describedby="capability-description">Product Development</a></div>
+   <p id="capability-description">Explore the connected disciplines behind every engagement.</p>
+  </aside>
+ </div>
+</section>
+<section class="credentials-strip" aria-label="Credentials and experience"><div class="container credentials-grid reveal">
+ <div>
+  <strong><span class="visually-hidden">20+ years</span><span aria-hidden="true" class="counter" data-count-to="20" data-suffix="+ years">0+ years</span></strong>
+  <span>Engineering &amp; project delivery</span>
+ </div>
+ <div>
+  <strong><span class="visually-hidden">$85M</span><span aria-hidden="true" class="counter" data-count-to="85" data-prefix="$" data-suffix="M">$0M</span></strong>
+  <span>Programs directed by our founder</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>SDVOSB</strong>
+  <span>SBA-certified Service-Disabled Veteran-Owned Small Business</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>VOSB</strong>
+  <span>SBA-certified Veteran-Owned Small Business</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>SAM.gov</strong>
+  <span>Active federal contractor registration</span>
+ </div>
+</div></section>
+<div class="circuit-divider" aria-hidden="true">{{{site.circuitPathway}}}</div>
+<section id="services" class="section container compact-services"><div class="section-heading reveal"><p class="eyebrow">Expertise with purpose</p><h2>Complex challenges. Clear solutions.</h2></div><div class="service-grid">
+{{#each site.services}}<article class="card service-card reveal"><div class="service-icon" aria-hidden="true">{{{iconSvg}}}</div><h3>{{name}}</h3><p>{{short}}</p><a class="button ghost" href="/services.html#{{id}}" data-event="service_click" data-service-name="{{name}}" data-cta-location="home_services">Explore service &rarr;</a></article>{{/each}}
+</div></section>
+<section class="mission-band compact-mission"><div class="container mission-grid"><div><p class="eyebrow">Your next chapter</p><h2>Turn Strategy Into Results.</h2></div><div><p>Partner with a veteran-owned technology and consulting company built on engineering excellence, accountability, and execution.</p><div class="mission-actions"><a class="button primary" href="/contact.html" data-event="consultation_click" data-cta-location="home_mission">Schedule a Consultation</a><a class="button secondary" href="/work.html">View Our Work</a></div></div></div></section>
