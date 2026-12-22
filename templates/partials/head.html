@@ -32,6 +32,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <!-- Entrance animations are opt-in: without scripting, .reveal content stays
+       visible rather than being hidden behind an effect that can never fire. -->
+  <script>document.documentElement.classList.add("js");</script>
 {{#if jsonld}}  <script type="application/ld+json">{{{jsonld}}}</script>
 {{/if}}{{#if site.ga4Id}}
   <!-- Google Analytics 4 -->

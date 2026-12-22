@@ -96,6 +96,109 @@
     revealables.forEach(function (el) { io.observe(el); });
   }
 
+  /* Failsafe: if anything above threw before the observer was wired, or the
+     observer never fires, nothing stays invisible for more than a moment. */
+  setTimeout(function () {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
+    });
+  }, 2500);
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Animated counters ----------
+     The animated digits are aria-hidden; a .visually-hidden sibling already
+     carries the final value, so assistive tech reads it once and never hears
+     the intermediate numbers. */
+  var counters = document.querySelectorAll(".counter");
+  function settle(el) {
+    el.textContent = (el.dataset.prefix || "") + el.dataset.countTo + (el.dataset.suffix || "");
+  }
+  if (counters.length) {
+    if (!("IntersectionObserver" in window) || reduceMotion.matches) {
+      counters.forEach(settle);
+    } else {
+      var countObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          countObserver.unobserve(el);
+          var target = Number(el.dataset.countTo);
+          var started = null;
+          (function step(now) {
+            if (started === null) started = now;
+            var t = Math.min((now - started) / 1200, 1);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (el.dataset.prefix || "") + Math.round(target * eased) + (el.dataset.suffix || "");
+            if (t < 1) requestAnimationFrame(step); else settle(el);
+          })(performance.now());
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function (el) { countObserver.observe(el); });
+    }
+  }
+
+  /* ---------- Scroll progress ---------- */
+  var progress = document.querySelector(".scroll-progress span");
+  if (progress) {
+    var progressQueued = false;
+    function paintProgress() {
+      progressQueued = false;
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - doc.clientHeight;
+      progress.style.width = (scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0) + "%";
+    }
+    addEventListener("scroll", function () {
+      if (progressQueued) return;
+      progressQueued = true;
+      requestAnimationFrame(paintProgress);
+    }, { passive: true });
+    addEventListener("resize", paintProgress, { passive: true });
+    paintProgress();
+  }
+
+  /* ---------- Cursor-responsive hero (desktop pointers only) ---------- */
+  var hero = document.querySelector(".compact-hero");
+  if (hero && matchMedia("(hover: hover) and (min-width: 1001px)").matches && !reduceMotion.matches) {
+    var pointerQueued = false;
+    var px = 0;
+    var py = 0;
+    hero.addEventListener("pointermove", function (e) {
+      var box = hero.getBoundingClientRect();
+      px = ((e.clientX - box.left) / box.width - 0.5) * 18;
+      py = ((e.clientY - box.top) / box.height - 0.5) * 18;
+      if (pointerQueued) return;
+      pointerQueued = true;
+      requestAnimationFrame(function () {
+        pointerQueued = false;
+        hero.style.setProperty("--hero-px", px.toFixed(2) + "px");
+        hero.style.setProperty("--hero-py", py.toFixed(2) + "px");
+      });
+    });
+    hero.addEventListener("pointerleave", function () {
+      hero.style.setProperty("--hero-px", "0px");
+      hero.style.setProperty("--hero-py", "0px");
+    });
+  }
+
+  /* ---------- Pause continuous animation off-screen and in background tabs ----------
+     Keeps the looping hero/backdrop work off the compositor when nobody can
+     see it, which is what keeps the animated pages cheap on battery. */
+  var loopers = document.querySelectorAll(".hero-backdrop, .map-diagram");
+  function setPaused(paused) {
+    loopers.forEach(function (el) { el.style.animationPlayState = paused ? "paused" : "running"; });
+    document.documentElement.classList.toggle("anim-paused", paused);
+  }
+  document.addEventListener("visibilitychange", function () { setPaused(document.hidden); });
+  if (loopers.length && "IntersectionObserver" in window) {
+    var offscreen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    loopers.forEach(function (el) { offscreen.observe(el); });
+  }
+
   /* ---------- Contact form ----------
      No backend is configured, so nothing is silently swallowed: the form
      validates, then hands a fully composed message to the visitor's own mail

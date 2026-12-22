@@ -1,0 +1,32 @@
+<svg
+  class="logo-entrance-ring"
+  viewBox="0 0 60 60"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <style>
+    .logo-entrance-ring circle {
+      fill: none;
+      stroke: #c89b3c;
+      stroke-width: 2;
+      stroke-linecap: round;
+      transform-origin: 30px 30px;
+      transform: rotate(-90deg);
+      stroke-dasharray: 169.65;
+      stroke-dashoffset: 169.65;
+      animation: logo-ring-draw 1.2s cubic-bezier(.25, .46, .45, .94) forwards;
+    }
+    @keyframes logo-ring-draw {
+      to { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-entrance-ring circle {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+  <circle cx="30" cy="30" r="27" />
+</svg>

@@ -1,4 +1,9 @@
 <section class="hero compact-hero">
+ <div class="hero-backdrop" aria-hidden="true">
+  <span class="hero-grid-lines"></span>
+  <span class="hero-glow"></span>
+  <span class="hero-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+ </div>
  <div class="container hero-grid">
   <div class="hero-copy"><p class="eyebrow">Veteran-owned · Engineering &amp; technology consulting</p>
    <h1><span>Strategy.</span> <span>Technology.</span> <em>Execution.</em></h1>
@@ -13,9 +18,29 @@
   </aside>
  </div>
 </section>
-<section class="credentials-strip" aria-label="Leadership experience"><div class="container credentials-grid">
- <div><strong>20+ years</strong><span>Engineering &amp; project delivery</span></div><div><strong>$85M</strong><span>Programs directed by our founder</span></div><div><strong>Veteran-owned</strong><span>Military discipline. Practical leadership.</span></div><div><strong>From plan to delivery</strong><span>One accountable partner</span></div>
+<section class="credentials-strip" aria-label="Credentials and experience"><div class="container credentials-grid reveal">
+ <div>
+  <strong><span class="visually-hidden">20+ years</span><span aria-hidden="true" class="counter" data-count-to="20" data-suffix="+ years">0+ years</span></strong>
+  <span>Engineering &amp; project delivery</span>
+ </div>
+ <div>
+  <strong><span class="visually-hidden">$85M</span><span aria-hidden="true" class="counter" data-count-to="85" data-prefix="$" data-suffix="M">$0M</span></strong>
+  <span>Programs directed by our founder</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>SDVOSB</strong>
+  <span>SBA-certified Service-Disabled Veteran-Owned Small Business</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>VOSB</strong>
+  <span>SBA-certified Veteran-Owned Small Business</span>
+ </div>
+ <div>
+  <strong><span class="cred-mark" aria-hidden="true"></span>SAM.gov</strong>
+  <span>Active federal contractor registration</span>
+ </div>
 </div></section>
+<div class="circuit-divider" aria-hidden="true">{{{site.circuitPathway}}}</div>
 <section id="services" class="section container compact-services"><div class="section-heading reveal"><p class="eyebrow">Expertise with purpose</p><h2>Complex challenges. Clear solutions.</h2></div><div class="service-grid">
 {{#each site.services}}<article class="card service-card reveal"><div class="service-icon" aria-hidden="true">{{{iconSvg}}}</div><h3>{{name}}</h3><p>{{short}}</p><a class="button ghost" href="/services.html#{{id}}" data-event="service_click" data-service-name="{{name}}" data-cta-location="home_services">Explore service &rarr;</a></article>{{/each}}
 </div></section>

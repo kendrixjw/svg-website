@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "./lib/render.mjs";
 import { iconSvg } from "./lib/icons.mjs";
+import { inlineAnimation } from "./lib/animations.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -52,6 +53,11 @@ const ventures = rawVentures.map((v) => {
 });
 
 const services = site.services.map((s) => ({ ...s, iconSvg: iconSvg(s.icon) }));
+
+// Reusable creative-pipeline asset: see assets/animations/circuit-pathway.svg
+// (editable source: creative-sources/effectcraft/circuit-pathway-accent.aep)
+const circuitPathway = await inlineAnimation(path.join(root, "assets/animations/circuit-pathway.svg"));
+const logoEntranceRing = await inlineAnimation(path.join(root, "assets/animations/logo-entrance-ring.svg"));
 
 // Portfolio entries for /work.html. Same status-pill classes and https rule as
 // the ventures, so a typo in the data fails the build rather than the page.
@@ -271,6 +277,8 @@ async function buildPage(p) {
     ...site,
     services,
     work,
+    circuitPathway,
+    logoEntranceRing,
     nav: site.nav.map((n) => ({ ...n, current: n.href === p.canonicalPath })),
   };
 
